@@ -1,0 +1,10 @@
+# Keep the Docker build context small. The Maven build inside the image creates target/ itself.
+target/
+.git/
+.idea/
+*.iml
+.env
+
+# Frontend (React/Vite) is not part of the Java build
+node_modules/
+frontend/node_modules/

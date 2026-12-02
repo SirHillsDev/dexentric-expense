@@ -1,0 +1,52 @@
+# All environment-specific values come from environment variables.
+# Variables written as ${NAME:default} fall back to the default when unset.
+# ${NAME} with no default must be set, otherwise the app fails at startup.
+
+server:
+  port: ${PORT:8080}
+
+spring:
+  application:
+    name: expense-req
+
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5433/expense}
+    username: ${SPRING_DATASOURCE_USERNAME:expense}
+    password: ${SPRING_DATASOURCE_PASSWORD:expense}
+
+  jpa:
+    # Flyway owns the schema. Hibernate only checks that entities match it.
+    hibernate:
+      ddl-auto: validate
+    # Stop lazy loading from running during web requests. Services must return DTOs.
+    open-in-view: false
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+# JWT settings. JWT_SECRET has no real default: outside the "local" profile the app refuses to start
+# without it (see config/JwtProperties). The local profile supplies a dev-only value (application-local.yml).
+jwt:
+  secret: ${JWT_SECRET:oNfSaUDqKxDD4n+45UNtxWqBqlR0IL9ikfdGkdpiP7g=}
+  expiry-minutes: ${JWT_EXPIRY_MINUTES:60}
+
+# Origins allowed to call the API from a browser (the React frontend). Comma-separated.
+cors:
+  allowed-origins: ${ALLOWED_ORIGINS:http://localhost:5173}
+
+# Business rule settings. Expenses above this amount need approval.
+expense:
+  approval-threshold: ${EXPENSE_APPROVAL_THRESHOLD:500}
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health

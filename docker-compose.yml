@@ -1,0 +1,22 @@
+# Local development database only. Start with: docker compose up -d
+services:
+  postgres:
+    image: postgres:16
+    container_name: expense-postgres
+    environment:
+      POSTGRES_DB: expense
+      POSTGRES_USER: expense
+      POSTGRES_PASSWORD: expense
+    ports:
+      # Host port 5433 avoids clashing with a local PostgreSQL install on 5432.
+      - "5433:5432"
+    volumes:
+      - expense-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U expense -d expense"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  expense-pgdata:

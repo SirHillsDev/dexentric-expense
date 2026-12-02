@@ -1,0 +1,5 @@
+# Local development only. Activate with SPRING_PROFILES_ACTIVE=local.
+# Gives a dev-only JWT secret so you do not have to set JWT_SECRET on your own machine.
+# Never use this profile on Render or any shared environment.
+jwt:
+  secret: ${JWT_SECRET:oNfSaUDqKxDD4n+45UNtxWqBqlR0IL9ikfdGkdpiP7g=}
